@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 @Entity
 public class Admin {
 
-    // Admin Table Schema
+    // Table Schema
     @Id
     @Column(name = "id", unique = true, nullable = false)
     private int id;
@@ -32,7 +32,7 @@ public class Admin {
     @Column(name = "phone")
     private String phone;
 
-    @Column(name = "assignedSection")
+    @Column(name = "assignedSection", nullable = false)
     private String assignedSection;
 
     
@@ -54,7 +54,7 @@ public class Admin {
 	}
     
 
-	// Getters and Setters
+	// Getter and Setters
 	public int getId() {
 		return id;
 	}

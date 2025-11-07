@@ -25,13 +25,18 @@ public class AdminController {
 	@Autowired
 	private AdminService service;
 	
-	// GET all admins
+	@GetMapping("/")
+	public String home() {
+		return "Admin Service";
+	}
+	
+	
 	@GetMapping("/adminservice")
 	public List<Admin> getAll() {
 		return service.getAllAdmins();
 	}
 	
-	// GET admin by id
+	
 	@GetMapping("/adminservice/{id}")
 	public ResponseEntity<Admin> getById(@PathVariable Integer id) {
 		try {
@@ -42,13 +47,13 @@ public class AdminController {
 		}
 	}
 		
-	// POST - create new admin
+	
 	@PostMapping("/adminservice")
 	public void save(@RequestBody Admin admin) {
 		service.createAdmin(admin);
 	}
 	
-	// PUT - update admin by id
+	
 	@PutMapping("/adminservice/{id}")
 	public ResponseEntity<Admin> updateAdmin(@PathVariable Integer id, @RequestBody Admin update_admin) {
 		try {
@@ -70,7 +75,7 @@ public class AdminController {
 		}
 	}
 	
-	// DELETE admin by id
+	
 	@DeleteMapping("/adminservice/{id}")
 	public void delete(@PathVariable Integer id) {
 		service.deleteAdmin(id);

@@ -14,28 +14,28 @@ public class AdminService {
     @Autowired
     private AdminRepository adminRepository;
 
-    // Get all admins
+    
     public List<Admin> getAllAdmins() {
             return adminRepository.findAll();
     }
 
-    // Get admin by id
+    
     public Admin getAdminById(int id) {
     	return adminRepository.findById(id).get();
         
     }
 
-    // Create admin
+    
     public Admin createAdmin(Admin admin) {
     	return adminRepository.save(admin);
     }
 
-    // Update admin by id
+    
     public Admin updateAdmin(Admin admin) {
             return adminRepository.save(admin);
     }
 
-    // Delete admin by id
+    
     public void deleteAdmin(int id) {
             adminRepository.deleteById(id);
     }
